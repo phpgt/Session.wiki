@@ -1,0 +1,1 @@
+Php.Gt/Session is a separately maintained component of [PHP.Gt/WebEngine](https://www.PHP.Gt/WebEngine)
