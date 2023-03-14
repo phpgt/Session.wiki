@@ -1,0 +1,1 @@
+// TypeSafeGetter
