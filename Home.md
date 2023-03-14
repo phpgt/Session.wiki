@@ -7,7 +7,7 @@ A user of your application is assigned a unique ID, called the _session ID_. Thi
 An object oriented session interface
 ------------------------------------
 
-Native PHP exposes all data stored to the session in the [`$_SESSION` superglobal][php-sessions], which is readable _and writable_ by any line of code in your project, or any line of code in any third party dependencies you rely on. For this reason, this repository enforces a major benefit of object oriented coding: encapsulation.
+Native PHP exposes all data stored to the session in the [`$_SESSION` superglobal][php-sessions], which is readable _and writable_ by any line of code in your project, or any line of code in any third party dependencies you rely on. For this reason, this repository enforces a major benefit of object oriented coding: [[encapsulation]].
 
 Encapsulation means that instead of all code having full access to the session data, it's your job as the developer to decide what areas of code have access to the data stored in the session. This repository also introduces a way to [namespace](namespaces) session data, so certain areas of code can only read/write one subset of the session data.
 
