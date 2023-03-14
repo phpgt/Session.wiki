@@ -15,4 +15,4 @@ Encapsulation using stores
 
 ***
 
-In the next section we will learn about how [type safety is enforced](type safety).
+In the next section we will learn about how [type safety is enforced](type-safety).
