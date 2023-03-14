@@ -11,6 +11,21 @@ Native PHP exposes all data stored to the session in the [`$_SESSION` supergloba
 
 [[Encapsulation]] means that instead of all code having full access to the session data, it's your job as the developer to decide what areas of code have access to the data stored in the session. This repository also introduces a way to [namespace](namespaces) session data, so certain areas of code can only read/write one subset of the session data.
 
+An example of what using PHP.Gt/Session looks like in your PHP:
+
+```php
+function example(Session $session):void {
+// Access session data using dot notation:
+	if($session->get("auth.user")) {
+		display_auth_panel();
+	}
+	else {
+// Pass other areas of your code just one namespace:
+		login($session->getStore("auth", true));
+	}
+}
+```
+
 ***
 
 To get started, read the [[overview]].
