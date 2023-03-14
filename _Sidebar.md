@@ -1,2 +1,2 @@
-+ [Session overview](Overview)
-+ 
++ [[Overview]]
++ [[Type safety]]
