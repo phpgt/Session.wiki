@@ -2,3 +2,4 @@
 + [[Type safety]]
 + [[Namespaces]]
 + [[Encapsulation]]
++ [[Protected globals]]
