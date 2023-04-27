@@ -26,6 +26,8 @@ function example(Session $session):void {
 }
 ```
 
+It's possible to [protect against usage of superglobal variables](protected-globals), meaning access to `$_SESSION` is prohibited. This is the default behaviour in [WebEngine applications](https://www.php.gt/webengine/phpgt-overview).
+
 ***
 
 To get started, read the [[overview]].
