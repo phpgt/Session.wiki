@@ -3,3 +3,4 @@
 + [[Namespaces]]
 + [[Encapsulation]]
 + [[Protected globals]]
++ [[Session cookie]]
