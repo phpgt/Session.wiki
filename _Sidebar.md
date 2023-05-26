@@ -1,6 +1,5 @@
 + [[Overview]]
 + [[Type safety]]
 + [[Namespaces]]
-+ [[Encapsulation]]
 + [[Protected globals]]
 + [[Session cookie]]
