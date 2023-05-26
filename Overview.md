@@ -22,12 +22,7 @@ Session namespaces
 
 Session keys are addressable by their name, but can be nested using namespacing in order to encapsulate their data between different areas of your application. It's possible to load session data from nested namespaces by using a dot to separate namespaces, like this: `$session->getString("somewhere.deep.inside.NAME")`.
 
-[Read more about namespaces][namespaces].
-
-Encapsulation using stores
---------------------------
-
-// Link to sub-page
+[Read more about namespaces](namespaces).
 
 ***
 
