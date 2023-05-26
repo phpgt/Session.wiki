@@ -39,6 +39,24 @@ function example(Session $session):void {
 }
 ```
 
+Our example `UserRepository` class can be implemented like this:
+
+```php
+class UserRepository {
+	public function __construct(private SessionStore $session) {}
+
+	public function setUsername(string $username):void {
+		$this->session->set("username", $username);
+	}
+
+	public function getUsername():?string {
+		return $this->session->getString("username");
+	}
+}
+```
+
+The `UserRepository` can read and write any data to any key or sub-namespace of the provided `SessionStore` without worrying about clashing with any data stored by other areas of the system - it's completely encapsulated.
+
 ***
 
 In the next section, learn how namespaces can be used for [encapsulating session data](encapsulation) throughout a project.
