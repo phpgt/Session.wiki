@@ -1,8 +1,8 @@
-A session is a mechanism to temporarily store data for a particular user of an application. It's particularly useful to store the authentication state for the current user, or other transient information like the user's currently selected timezone, currency, language, etc.
+A session is a mechanism to temporarily store data for a particular user of an application, so the state can be maintained over multiple web requests. It's particularly useful to store the authentication state for the current user, or other transient information like the user's currently selected timezone, currency, language, etc.
 
-A user of your application is assigned a unique ID, called the _session ID_. This ID is stored within a cookie on the user's browser, and is subsequently sent along with every request the user's browser makes. With this information, PHP can persist data for each user.
+HTTP itself does not allow for any state to be remembered between pages, so PHP sets a _session cookie_ in the user's web browser so that requests from individual users can be identified on the server. The cookie is composed of a randomised string of letters and numbers called the _session ID_.
 
-> All session data should be seen as temporary. When the user's browser closes, the session ID is wiped - it's up to you to persist the data in some way permanent, such as to a database or filesystem.
+> All session data should be seen as temporary. When the user's browser closes, the session ID is wiped - it's up to you to persist the data in some way permanently, if required, such as to a database or filesystem.
 
 An object oriented session interface
 ------------------------------------
