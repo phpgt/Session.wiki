@@ -1,5 +1,4 @@
 + [[Home]]
-+ [[Overview]]
 + [[Type safety]]
 + [[Namespaces]]
 + [[Protected globals]]
