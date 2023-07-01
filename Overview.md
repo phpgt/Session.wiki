@@ -1,21 +1,9 @@
-Type safety
------------
+In PHP by default, session data is managed through the [`$_SESSION` superglobal][session-superglobal]. This repository provides an object oriented alternative to using `$_SESSION`, that comes with the following main benefits:
 
-Type safety in programming languages such as PHP offers several advantages, which can lead to more robust, maintainable, and reliable code.
-
-The `Session` class implements the [`TypeSafeGetter` interface](https://www.php.gt/typesafegetter) that is shared throughout multiple other PHP.Gt repositories.
-
-`Session` implements the following functions:
-
-+ `getString(string $name):?string`
-+ `getInt(string $name):?int`
-+ `getFloat(string $name):?float`
-+ `getBool(string $name):?bool`
-+ `getDateTime(string $name):?DateTimeInterface`
-+ `getObject(string $name, class-string<T> $className):?T`
-+ Along with a function for getting a `mixed` type, `get(string $name):mixed`.
-
-These type-safe functions allow your code to be written in a way that knows exactly what data types to expect when being supplied data from the session. This can catch errors early, enhance readability/maintainability, and provide much better IDE support such as autocompletion.
+1. Encapsulation - Since superglobals are accessible from anywhere in the entire application, they can easily be read and modified by any piece of code, including third party code or plugins. This could lead to security risks or maintainability problems when it becomes difficult to audit where the session data is being manipulated. 
+2. Testability - Using superglobals in your code makes testing difficult because it forces your code to rely on global state. During testing, you typically want to isolate pieces of code and run them under controlled conditions. With an object-oriented approach, it becomes much more easy to create mocked session data, for example.
+3. Type-safety - Type safety in programming languages such as PHP offers several advantages, which can lead to more robust, maintainable, and reliable code. The `Session` class implements the [`TypeSafeGetter` interface](https://www.php.gt/typesafegetter) that is shared throughout multiple other PHP.Gt repositories.
+4. Maintainability - since all session variables are encapsulated, and the use of namespaces promotes organisation of the stored data, distinct areas of your project become less fragile to changes.
 
 Session namespaces
 ------------------
@@ -27,3 +15,5 @@ Session keys are addressable by their name, but can be nested using namespacing 
 ***
 
 In the next section we will learn about how [type safety is enforced](type-safety).
+
+[session-superglobal]: https://www.php.net/manual/en/reserved.variables.session.php
