@@ -59,4 +59,4 @@ The `UserRepository` can read and write any data to any key or sub-namespace of 
 
 ***
 
-In the next section, learn how namespaces can be used for [encapsulating session data](encapsulation) throughout a project.
+In the next section, learn how you can encapsulate session data using [[protected globals]] throughout your project.
