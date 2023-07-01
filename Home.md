@@ -30,7 +30,7 @@ It's possible to [protect against usage of superglobal variables](protected-glob
 
 ***
 
-To get started, read the [[overview]].
+To get started, learn about [[type safety]].
 
 
 [php-sessions]: https://www.php.net/manual/en/intro.session.php
