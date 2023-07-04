@@ -1,5 +1,4 @@
 + [[Home]]
 + [[Type safety]]
 + [[Namespaces]]
-+ [[Protected globals]]
 + [[Session cookie]]
