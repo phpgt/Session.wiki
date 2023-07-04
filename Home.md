@@ -16,11 +16,11 @@ An example of what using PHP.Gt/Session looks like in your PHP:
 ```php
 function example(Session $session):void {
 // Access session data using dot notation:
-	if($session->get("auth.user")) {
-		display_auth_panel();
+	if($username = $session->getString("auth.username")) {
+		welcome_user($username);
 	}
 	else {
-// Pass other areas of your code just one namespace:
+// Encapsulate a namespaced session store to the login area:
 		login($session->getStore("auth", true));
 	}
 }
