@@ -165,9 +165,3 @@ Properties:
 
 - `name`
 - `message`
-
-## Backwards-compatible namespace prefix
-
-New documentation and examples use `GT\Session`.
-
-Composer still maps `Gt\Session` to the same source directory for older code. That compatibility mapping is there to avoid breaking projects during upgrade, not as the preferred namespace for new examples.
