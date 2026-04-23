@@ -1,19 +1,74 @@
-In PHP by default, session data is managed through the [`$_SESSION` superglobal][session-superglobal]. This repository provides an object oriented alternative to using `$_SESSION`, that comes with the following main benefits:
+PHP sessions let a server recognise the same visitor across multiple HTTP requests.
 
-1. Encapsulation - Since superglobals are accessible from anywhere in the entire application, they can easily be read and modified by any piece of code, including third party code or plugins. This could lead to security risks or maintainability problems when it becomes difficult to audit where the session data is being manipulated. 
-2. Testability - Using superglobals in your code makes testing difficult because it forces your code to rely on global state. During testing, you typically want to isolate pieces of code and run them under controlled conditions. With an object-oriented approach, it becomes much more easy to create mocked session data, for example.
-3. Type-safety - Type safety in programming languages such as PHP offers several advantages, which can lead to more robust, maintainable, and reliable code. The `Session` class implements the [`TypeSafeGetter` interface](https://www.php.gt/typesafegetter) that is shared throughout multiple other PHP.Gt repositories.
-4. Maintainability - since all session variables are encapsulated, and the use of namespaces promotes organisation of the stored data, distinct areas of your project become less fragile to changes.
+HTTP itself is stateless. When someone loads one page, then clicks to another page, the second request does not automatically know anything about the first one. PHP solves this by sending a session cookie to the browser. The cookie contains a session ID, and PHP uses that ID to find the matching data on the server.
 
-Session namespaces
-------------------
+The important part is that the cookie only identifies the session. The actual session data should stay on the server.
 
-Session keys are addressable by their name, but can be nested using namespacing in order to encapsulate their data between different areas of your application. It's possible to load session data from nested namespaces by using a dot to separate namespaces, like this: `$session->getString("somewhere.deep.inside.NAME")`.
+## Why wrap PHP sessions in objects?
 
-[Read more about namespaces](namespaces).
+Native PHP exposes session values through `$_SESSION`. That works, but it means any line of PHP can read or change any session value.
 
-***
+This library gives us a smaller, safer shape:
 
-In the next section we will learn about how [type safety is enforced](type-safety).
+- `Session` represents the whole session.
+- `SessionStore` represents one named area inside the session.
+- Dot-notation keys let us write simple code while keeping data grouped.
+- Type-safe getters make common reads clearer.
 
-[session-superglobal]: https://www.php.net/manual/en/reserved.variables.session.php
+## The basic pattern
+
+```php
+use GT\Session\Session;
+
+function do_login(Session $session, User $user):void {
+	$session->set("auth.userId", $user->id);
+	$session->set("auth.email", $user->email);
+}
+
+function go(Session $session):void {
+	$email = $session->getString("auth.email");
+
+	if($email) {
+		echo "Welcome back, $email";
+	}
+}
+```
+
+The full key is written as a string, but the library stores the data in nested `SessionStore` objects. The `auth` store contains `userId` and `email`.
+
+## Encapsulation
+
+The most useful part of this library is that we can pass a smaller store to another object:
+
+```php
+use GT\Session\Session;
+use GT\Session\SessionStoreInterface;
+
+class LoginTracker {
+	public function __construct(
+		private SessionStoreInterface $session
+	) {}
+
+	public function markAttempt():void {
+		$count = $this->session->getInt("attempts") ?? 0;
+		$this->session->set("attempts", $count + 1);
+	}
+}
+
+function example(Session $session):void {
+	$tracker = new LoginTracker(
+		$session->getStore("auth", true)
+	);
+
+	$tracker->markAttempt();
+}
+```
+
+`LoginTracker` can read and write inside `auth`, but it has no direct access to other top-level stores.
+
+> [!NOTE]
+> WebEngine's protected global behaviour is designed around this idea. Application code should ask for the objects it needs instead of reaching into PHP superglobals.
+
+---
+
+Next, build the smallest standalone example in the [[Quick start guide]].

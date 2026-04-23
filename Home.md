@@ -1,36 +1,39 @@
-A session is a mechanism to temporarily store data for a particular user of an application, so the state can be maintained over multiple web requests. It's particularly useful to store the authentication state for the current user, or other transient information like the user's currently selected timezone, currency, language, etc.
+`phpgt/session` gives us an object-oriented way to work with PHP session data without reading and writing the `$_SESSION` superglobal directly.
 
-HTTP itself does not allow for any state to be remembered between pages, so PHP sets a _session cookie_ in the user's web browser so that requests from individual users can be identified on the server. The cookie is composed of a randomised string of letters and numbers called the _session ID_.
+Sessions are useful whenever a web application needs to remember short-lived information about one visitor between HTTP requests. Common examples include whether someone is logged in, which step of a form they are on, or which message should be shown after a redirect.
 
-> All session data should be seen as temporary. When the user's browser closes, the session ID is wiped - it's up to you to persist the data in some way permanently, if required, such as to a database or filesystem.
+PHP already has session support, but the native API stores everything in global state. This library wraps the session in objects, so we can pass only the session area a piece of code needs.
 
-An object oriented session interface
-------------------------------------
+> [!NOTE]
+> In WebEngine applications, the session is created during request initialisation and placed into the service container. Page logic can ask for `GT\Session\Session` directly, without constructing it manually.
 
-Native PHP exposes all data stored to the session in the [`$_SESSION` superglobal][php-sessions], which is readable _and writable_ by any line of code in your project, or any line of code in any third party dependencies you rely on. For this reason, this repository enforces a major benefit of object oriented coding: encapsulation.
+## What this library covers
 
-Encapsulation means that instead of all code having full access to the session data, it's your job as the developer to decide what areas of code have access to the data stored in the session. This repository also introduces a way to [namespace](namespaces) session data, so certain areas of code can only read/write one subset of the session data.
+- A `Session` object that starts PHP's session mechanism and reads persisted data.
+- Dot-notation keys for grouping session data into named areas.
+- `SessionStore` objects that can be passed to one part of an application without giving access to the whole session.
+- Type-safe getters through `phpgt/typesafegetter`.
+- File-backed session storage through `FileHandler`.
+- Redis-compatible shared session storage through `RedisHandler`.
+- Flash messages for one-request notifications.
 
-An example of what using PHP.Gt/Session looks like in your PHP:
+## A small example
 
 ```php
-function example(Session $session):void {
-// Access session data using dot notation:
-	if($username = $session->getString("auth.username")) {
-		welcome_user($username);
+use GT\Session\Session;
+
+function showAccount(Session $session):void {
+	if($session->contains("auth.userId")) {
+		echo "Signed in as user ", $session->getInt("auth.userId");
+		return;
 	}
-	else {
-// Encapsulate a namespaced session store to the login area:
-		login($session->getStore("auth", true));
-	}
+
+	echo "Please sign in.";
 }
 ```
 
-It's possible to [protect against usage of superglobal variables](protected-globals), meaning access to `$_SESSION` is prohibited. This is the default behaviour in [WebEngine applications](https://www.php.gt/webengine/PHP.Gt-overview).
+Here the `auth.userId` key means: read the `userId` value from the `auth` area of the session. That same `auth` area can be passed to another class as its own `SessionStore`, so that class cannot accidentally read or write unrelated session data.
 
-***
+---
 
-To get started, learn about [[type safety]].
-
-
-[php-sessions]: https://www.php.net/manual/en/intro.session.php
+To see a complete setup from scratch, continue with the [[Quick start guide]].
